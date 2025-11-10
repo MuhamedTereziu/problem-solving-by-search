@@ -6,7 +6,7 @@
 
 import heapq
 from collections import deque
-
+import animate_ev  # v2.0 including animation module
 def build_graph():
     defaults = {
         ("A","B"): 58, ("A","C"): 95,
@@ -173,6 +173,22 @@ def main():
     print()
     print_compact("bfs", bfs_path_, bfs_drive, bfs_charge, bfs_total)
     print_compact("a*",  a_path,     a_drive,  a_charge,  a_total)
+    return {
+        "graph": g,
+        "max_range": max_range,
+        "start_km": start_km,
+        "TRAVEL": TRAVEL,
+        "CHARGE": CHARGE,
+    }
 
 if __name__ == "__main__":
-    main()
+    state = main()
+    choice = input("\nDo you want to visualize the algorithm? (y/n): ").strip().lower()
+    if choice == "y":
+        animate_ev.main(
+            graph=state["graph"],
+            max_range=state["max_range"],
+            start_km=state["start_km"],
+            travel_km_min=state["TRAVEL"],
+            charge_km_min=state["CHARGE"],
+        )
